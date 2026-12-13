@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Redes bayesianas — Eliminación de variables</title>
-  <meta name="description" content="Construcción, visualización y consulta de redes bayesianas mediante el método de eliminación de variables.">
+  <title>Redes bayesianas y HMM</title>
+  <meta name="description" content="Construcción, visualización y resolución de Redes Bayesianas y Modelos Ocultos de Markov.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
@@ -18,7 +18,7 @@
     </button>
 
     <div class="marca">
-      <span class="marca-emblema" aria-hidden="true"></span>
+      <img src="assets/logo-fie.png" alt="FIE" class="logo-institucional">
       <span id="nombreRedBarra" class="marca-red">Red nueva</span>
     </div>
 
@@ -39,15 +39,20 @@
 
       <span class="barra-divisor" aria-hidden="true"></span>
 
+      <div class="selector-barra selector-problema">
+        <label for="selectorProblema" class="oculto-visual">Modelo activo</label>
+        <select id="selectorProblema" title="Cambiar entre Red Bayesiana y HMM">
+          <option value="bayes">Red Bayesiana</option>
+          <option value="hmm">Modelo HMM</option>
+        </select>
+      </div>
+
+      <span class="barra-divisor" aria-hidden="true"></span>
+
       <div class="selector-barra">
         <label for="selectorEjemplo" class="oculto-visual">Cargar un ejemplo</label>
         <select id="selectorEjemplo">
           <option value="">Ejemplos</option>
-          <option value="ejemplos/cadena-3-nodos.json">Cadena — 3 nodos</option>
-          <option value="ejemplos/aspersor-4-nodos.json">Aspersor — 4 nodos</option>
-          <option value="ejemplos/alarma-5-nodos.json">Alarma — 5 nodos</option>
-          <option value="ejemplos/diagnostico-6-nodos.json">Diagnóstico médico — 6 nodos</option>
-          <option value="ejemplos/vehiculo-10-nodos.json">Falla de vehículo — 10 nodos</option>
         </select>
       </div>
 
@@ -59,23 +64,30 @@
       </button>
     </nav>
 
+    <div class="marca-derecha">
+      <img src="assets/logo-umsnh.png" alt="UMSNH" class="logo-institucional">
+    </div>
+
     <button id="alternarDerecho" class="boton-icono" type="button" aria-controls="panelDerecho" aria-label="Mostrar u ocultar el panel de consulta" title="Panel de consulta">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v16H4zm1.5 1.5v13h8.5v-13zm10 0v13h3v-13z"/></svg>
     </button>
   </header>
 
   <div class="espacio">
-    <aside id="panelIzquierdo" class="panel panel-izquierdo" aria-label="Edición de la red">
+    <aside id="panelIzquierdo" class="panel panel-izquierdo" aria-label="Edición del modelo">
       <div id="editor" class="tarjeta"></div>
+      <div id="editorHmm" class="tarjeta" hidden></div>
     </aside>
 
     <main class="lienzo">
-      <h1 class="oculto-visual">Redes bayesianas: construcción e inferencia por eliminación de variables</h1>
+      <h1 class="oculto-visual">Redes bayesianas y Modelos Ocultos de Markov</h1>
       <section id="grafo" class="tarjeta tarjeta-grafo" aria-label="Grafo de la red"></section>
+      <section id="grafoHmm" class="tarjeta tarjeta-grafo" aria-label="Diagrama del Modelo Oculto de Markov" hidden></section>
     </main>
 
-    <aside id="panelDerecho" class="panel panel-derecho" aria-label="Consulta probabilística">
+    <aside id="panelDerecho" class="panel panel-derecho" aria-label="Consulta y resolución">
       <div id="consulta" class="tarjeta"></div>
+      <div id="consultaHmm" class="tarjeta" hidden></div>
     </aside>
   </div>
 
@@ -83,6 +95,28 @@
   <div id="avisos" class="avisos" aria-live="polite"></div>
 
   <section id="salidaImpresion"></section>
+
+  <div id="selectorInicial" class="selector-inicial" role="dialog" aria-modal="true" aria-labelledby="tituloSelectorInicial">
+    <div class="selector-inicial-caja">
+      <p class="modal-etiqueta">Inicio · Tipo de modelo</p>
+      <h2 id="tituloSelectorInicial" class="selector-inicial-titulo">¿Con qué modelo deseas trabajar?</h2>
+      <p class="selector-inicial-subtitulo">Selecciona el tipo de modelo probabilista que quieres construir o resolver.</p>
+      <div class="selector-inicial-grid">
+        <button type="button" class="opcion-problema" data-modo="bayes">
+          <span class="opcion-tipo">Grafo dirigido acíclico (DAG)</span>
+          <strong>Redes Bayesianas</strong>
+          <span class="opcion-desc">Calcula probabilidades condicionales P(Q | E) sobre redes de 3 a 10 nodos con evidencia y traza de factores.</span>
+          <span class="opcion-algoritmo">Eliminación de variables</span>
+        </button>
+        <button type="button" class="opcion-problema" data-modo="hmm">
+          <span class="opcion-tipo">Secuencias temporales (λ = A, B, π)</span>
+          <strong>Modelos Ocultos de Markov (HMM)</strong>
+          <span class="opcion-desc">Resuelve evaluación de secuencias, decodificación de estados ocultos o ajuste de matrices según el problema.</span>
+          <span class="opcion-algoritmo">Forward-Backward · Viterbi · Baum-Welch</span>
+        </button>
+      </div>
+    </div>
+  </div>
 
   <script type="module" src="src/main.js"></script>
 </body>
