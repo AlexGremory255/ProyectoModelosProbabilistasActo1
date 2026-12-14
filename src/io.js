@@ -2,7 +2,7 @@ import { actualizar, autoOrganizarNodos } from './estado.js';
 import { validarRed } from './logica/validacion.js';
 import { avisar } from './ui/dialogos.js';
 
-function cargarRed(red) {
+export function cargarRed(red) {
   const resultadoValidacion = validarRed(red);
   if (!resultadoValidacion.esValida) {
     avisar('El archivo no contiene una red válida: ' + resultadoValidacion.errores[0], 'error');
